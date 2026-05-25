@@ -1,0 +1,1 @@
+{"version":3,"file":"GetAllAnime.js","sourceRoot":"","sources":["../../src/router/GetAllAnime.ts"],"names":[],"mappings":"AAAA,OAAO,MAAM,MAAM,SAAS,CAAC;AAC7B,OAAO,EAAE,sBAAsB,EAAE,MAAM,qCAAqC,CAAC;AAE7E,IAAM,WAAW,GAAG,MAAM,EAAE,CAAA;AAE5B,WAAW,CAAC,GAAG,CAAC,YAAY,EAAC,sBAAsB,CAAE,CAAA;AAErD,eAAe,WAAW,CAAA"}

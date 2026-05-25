@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AniWaki.com</title>
+
+<style>
+:root {
+  --bg: #0b0f1a;
+  --text: #f4f6ff;
+  --muted: rgba(255,255,255,0.55);
+  --panel: rgba(255,255,255,0.05);
+  --border: rgba(255,255,255,0.08);
+  --pink: #ff9ecb;
+  --blue: #9edbff;
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* TOP BAR */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.header a {
+  color: var(--pink);
+  text-decoration: none;
+}
+
+/* SEARCH */
+.search-box {
+  display: flex;
+  gap: 8px;
+}
+
+.search-box input {
+  padding: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+}
+
+.search-box button {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  background: #1a1f2e;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* NAV LINKS */
+.nav {
+  display: flex;
+  gap: 15px;
+}
+
+/* GRID */
+#anime-div {
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 10px;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+/* CARD */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 10px;
+}
+
+/* IMAGE */
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+/* TITLE */
+.card h1 {
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+/* TEXT */
+.card p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+
+  <a href="/">AniWaki</a>
+
+  <form onsubmit="searchAnime(event)" class="search-box">
+    <input id="animename" type="text" placeholder="Search anime...">
+    <button type="submit">Search</button>
+  </form>
+
+  <div class="nav">
+    <a href="/">Home</a>
+    <a href="/contact">Contact</a>
+    <a href="/Profile">Profile</a>
+  </div>
+
+</div>
+
+<!-- CONTENT -->
+<div id="anime-div">
+    
+</div>
+
+<script>
+
+async function searchAnime(event) {
+  event.preventDefault()
+
+  const name = document.getElementById('animename').value
+
+  if(!name.trim()){ 
+    window.location='/'
+  }
+
+  const res = await fetch(`/search/anime?name=${name}`, { credentials: 'include' })
+  if (!res.ok) throw new Error('Failed')
+  const animes = await res.json()
+
+  const container = document.getElementById('anime-div')
+  container.innerHTML = ''
+
+  animes.forEach(anime2 => {
+    const div = document.createElement('div')
+    div.classList.add('card')
+    div.innerHTML = `
+      <img src="/img/${anime2.imageUrl}" alt="${anime2.title}">
+      <h1>${anime2.title}</h1>
+      <p>${anime2.description}</p>
+    `
+    container.appendChild(div)
+  })
+
+}
+
+
+async function getAllAnimes() {
+  try {
+    const res = await fetch('/api/anime', { credentials: 'include' })
+    if (!res.ok) throw new Error('Failed')
+
+    const animeList = await res.json()
+
+    const container = document.getElementById('anime-div')
+    container.innerHTML = ''
+
+    animeList.forEach(anime => {
+      const div = document.createElement('div')
+      div.classList.add('card')
+
+      div.innerHTML = `
+        <img src="/img/${anime.imageUrl}" alt="">
+        <h1>${anime.title}</h1>
+        <p>${anime.description}</p>
+      `
+
+      container.appendChild(div)
+    })
+
+  } catch (err) {
+    console.error(err)
+  }
+}
+
+getAllAnimes()
+</script>
+
+</body>
+</html>

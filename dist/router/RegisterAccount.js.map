@@ -1,0 +1,1 @@
+{"version":3,"file":"RegisterAccount.js","sourceRoot":"","sources":["../../src/router/RegisterAccount.ts"],"names":[],"mappings":"AAAA,OAAO,MAAM,MAAM,SAAS,CAAC;AAC7B,OAAO,EAAE,yBAAyB,EAAE,MAAM,yCAAyC,CAAC;AAEpF,IAAM,eAAe,GAAG,MAAM,EAAE,CAAA;AAEhC,eAAe,CAAC,IAAI,CAAC,mBAAmB,EAAE,yBAAyB,CAAC,CAAA;AAEpE,eAAe,eAAe,CAAA"}

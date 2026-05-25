@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  username       String   @unique
+  passwordHash String
+  premium      Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  history      ListenHistory[]
+}
+
+model Anime {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  imageUrl    String?
+  createdAt   DateTime @default(now())
+
+  songs Song[]
+}
+
+model Song {
+  id          Int      @id @default(autoincrement())
+  animeId     Int
+  title       String
+  type        String
+  artist      String?
+  filePath    String
+  moods       String[]
+  playsCount  Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  anime Anime @relation(fields: [animeId], references: [id])
+  history       ListenHistory[]
+}
+
+
+
+model ListenHistory {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  songId     Int
+  listenedAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+  song Song @relation(fields: [songId], references: [id])
+}

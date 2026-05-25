@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <div>
+             <p id="username">(Name)</p>
+             <a href="/">Back</a>
+            <form id="logoutbtnform" method="POST" action="/logout">
+                <button type="submit">Выйти</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        async function mycookie(){
+            try {
+                const res = await fetch('/myapi', { credentials: 'include' })
+                if(!res.ok) throw new Error('Not be logged')
+                const data = await res.json()
+
+                document.getElementById('username').textContent = data.username
+
+            } catch (err) 
+            { 
+                console.error('myapi error:', err) 
+            }
+        }
+        mycookie()
+    </script>
+</body>
+</html>

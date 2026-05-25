@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WasabiShop — Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0b0f1a;
+  --text: #f4f6ff;
+  --muted: rgba(255,255,255,0.55);
+
+  --panel: rgba(255,255,255,0.05);
+  --border: rgba(255,255,255,0.08);
+
+  --pink: #ff9ecb;
+  --blue: #9edbff;
+  --purple: #c7a6ff;
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255,158,203,0.10), transparent 40%),
+    radial-gradient(circle at 85% 25%, rgba(158,219,255,0.10), transparent 45%),
+    radial-gradient(circle at 50% 90%, rgba(199,166,255,0.08), transparent 50%),
+    var(--bg);
+
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* NAV */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+
+  background: rgba(255,255,255,0.03);
+}
+
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 800;
+  color: var(--pink);
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+.home-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, var(--pink), var(--blue));
+  color: #0b0f1a;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+/* CENTER */
+.auth-wrapper {
+  min-height: 85vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* CARD */
+.auth-box {
+  width: 100%;
+  max-width: 380px;
+
+  background: var(--panel);
+  border: 1px solid var(--border);
+
+  padding: 22px;
+}
+
+/* HEADER */
+.auth-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.auth-tag {
+  font-size: 0.65rem;
+  color: var(--pink);
+  margin-bottom: 6px;
+}
+
+.auth-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.4rem;
+}
+
+.auth-title span {
+  color: var(--blue);
+}
+
+.auth-subtitle {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* FORM */
+.form-group {
+  margin-bottom: 14px;
+}
+
+label {
+  font-size: 0.7rem;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 5px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+}
+
+input:focus {
+  border-color: var(--pink);
+  outline: none;
+}
+
+/* BUTTON */
+button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+
+  background: linear-gradient(120deg, var(--pink), var(--blue));
+  color: #0b0f1a;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+/* LINK */
+.link {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.link a {
+  color: var(--pink);
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="/" class="logo">Wasabi<span>Shop</span></a>
+  <a href="/" class="home-btn">Home</a>
+</nav>
+
+<div class="auth-wrapper">
+  <div class="auth-box">
+
+    <div class="auth-header">
+      <div class="auth-tag">Login</div>
+      <div class="auth-title">Welcome <span>Back</span></div>
+      <div class="auth-subtitle">Sign in to continue</div>
+    </div>
+
+    <form method="POST" action="/login/account">
+
+      <div class="form-group">
+        <label>Username</label>
+        <input name="user_name" type="text" required>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input name="user_password" type="password" required>
+      </div>
+
+      <button type="submit">Login</button>
+
+    </form>
+
+    <div class="link">
+      No account? <a href="/register">Register</a>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
